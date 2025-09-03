@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌸 Artistic Pookalam Creator 🌸</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+     background: url('bg.png') center/cover no-repeat fixed;
+      min-height: 100vh;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .title {
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: white;
+      opacity: 0.9;
+      font-weight: 300;
+    }
+
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .control-panel {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: sticky;
+      top: 20px;
+    }
+
+    .canvas-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .upload-zone {
+      width: 100%;
+      height: 120px;
+      border: 3px dashed #ff6b6b;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: rgba(255, 107, 107, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-zone:hover {
+      border-color: #feca57;
+      background: rgba(254, 202, 87, 0.1);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+    }
+
+    .upload-zone::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transform: rotate(45deg);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    .upload-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #ff6b6b;
+    }
+
+    .upload-text {
+      font-weight: 600;
+      color: #666;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    canvas {
+      border-radius: 50%;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+      transition: all 0.5s ease;
+      background: white;
+      animation: pulse 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2), 0 0 0 0 rgba(255, 107, 107, 0.4); }
+      to { box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3), 0 0 0 20px rgba(255, 107, 107, 0); }
+    }
+
+    .control-group {
+      margin-bottom: 25px;
+    }
+
+    .control-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #333;
+      font-size: 0.9rem;
+    }
+
+    .slider-container {
+      position: relative;
+      margin-bottom: 15px;
+    }
+
+    .slider {
+      width: 100%;
+      height: 8px;
+      border-radius: 5px;
+      background: linear-gradient(to right, #ff6b6b, #feca57, #48dbfb);
+      outline: none;
+      appearance: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .slider::-webkit-slider-thumb {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 3px solid #ff6b6b;
+    }
+
+    .slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+      box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+    }
+
+    .slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid #ff6b6b;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .value-display {
+      display: inline-block;
+      background: linear-gradient(45deg, #ff6b6b, #feca57);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-left: 10px;
+      min-width: 40px;
+      text-align: center;
+      animation: bounce 0.3s ease;
+    }
+
+    @keyframes bounce {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .legend {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: sticky;
+      top: 20px;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .legend h3 {
+      margin-bottom: 20px;
+      color: #333;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .flower-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .flower-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .flower-item:hover {
+      background: rgba(255, 107, 107, 0.1);
+      transform: translateX(5px);
+    }
+
+    .flower-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 3px solid white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flower-swatch::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .flower-item:hover .flower-swatch::before {
+      left: 100%;
+    }
+
+    .flower-name {
+      font-weight: 500;
+      color: #444;
+      font-size: 0.9rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #ff6b6b, #feca57);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(45deg, #48dbfb, #ff9ff3);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .preview-info {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 15px;
+      border-radius: 15px;
+      margin-top: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .generation-status {
+      font-weight: 600;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .main-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .title {
+        font-size: 2rem;
+      }
+      
+      .control-panel, .legend {
+        position: static;
+      }
+    }
+
+    .loading-spinner {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #ff6b6b;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1 class="title">🌸 Artistic Pookalam Creator 🌸</h1>
+      <p class="subtitle">Transform your images into beautiful traditional flower arrangements</p>
+    </div>
+
+    <div class="main-content">
+      <div class="control-panel">
+        <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+          <div class="upload-icon">📸</div>
+          <div class="upload-text">Click to upload image</div>
+          <input type="file" id="fileInput" accept="image/*">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">🌺 Flower Rings</label>
+          <div class="slider-container">
+            <input type="range" id="rings" class="slider" min="6" max="50" value="20">
+            <span class="value-display" id="ringsValue">20</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">⭐ Pattern Segments</label>
+          <div class="slider-container">
+            <input type="range" id="segments" class="slider" min="12" max="128" value="48">
+            <span class="value-display" id="segmentsValue">48</span>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-primary" onclick="generatePookalam()">✨ Generate Art</button>
+          <button class="btn btn-secondary" onclick="downloadCanvas()">💾 Download</button>
+        </div>
+      </div>
+
+      <div class="canvas-container">
+        <canvas id="pookalamCanvas" width="500" height="500"></canvas>
+        <div class="loading-spinner" id="loadingSpinner"></div>
+        <div class="preview-info">
+          <div class="generation-status" id="status">Upload an image to begin creating your pookalam</div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <h3>🌼 Flower Palette</h3>
+        <div class="flower-list" id="flowerList"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const flowerColors = [
+  { name: "Red Rose", hex: "#dc2626", emoji: "🌹" },
+  { name: "Yellow Marigold", hex: "#eab308", emoji: "🌻" },
+  { name: "Orange Marigold", hex: "#ea580c", emoji: "🌺" },
+  { name: "White Jasmine", hex: "#f8fafc", emoji: "🤍" },
+  { name: "Pink Rose", hex: "#ec4899", emoji: "🌸" },
+  { name: "Purple Orchid", hex: "#9333ea", emoji: "💜" },
+  { name: "Blue Delphinium", hex: "#2563eb", emoji: "💙" },
+  { name: "Green Leaves", hex: "#16a34a", emoji: "🍃" },
+  { name: "Saffron Petals", hex: "#f59e0b", emoji: "🧡" },
+  { name: "Violet Petals", hex: "#7c3aed", emoji: "💜" }
+];
+
+let uploadedImage = null;
+const canvas = document.getElementById('pookalamCanvas');
+const ctx = canvas.getContext('2d');
+const centerX = canvas.width / 2;
+const centerY = canvas.height / 2;
+let isGenerating = false;
+
+function hexToRgb(hex) {
+  hex = hex.replace('#', '');
+  const bigint = parseInt(hex, 16);
+  return {
+    r: (bigint >> 16) & 255,
+    g: (bigint >> 8) & 255,
+    b: bigint & 255
+  };
+}
+
+function findClosestFlower(r, g, b) {
+  let minDiff = Infinity;
+  let best = flowerColors[0];
+  
+  for (const flower of flowerColors) {
+    const color = hexToRgb(flower.hex);
+    const diff = Math.abs(color.r - r) + Math.abs(color.g - g) + Math.abs(color.b - b);
+    if (diff < minDiff) {
+      minDiff = diff;
+      best = flower;
+    }
+  }
+  return best;
+}
+
+function updateStatus(message) {
+  document.getElementById('status').textContent = message;
+}
+
+function showLoading(show) {
+  const spinner = document.getElementById('loadingSpinner');
+  spinner.style.display = show ? 'block' : 'none';
+  isGenerating = show;
+}
+
+function handleImageUpload(file) {
+  if (!file) return;
+  
+  updateStatus('Loading your beautiful image... ✨');
+  showLoading(true);
+  
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      uploadedImage = img;
+      showLoading(false);
+      updateStatus('Image loaded! Ready to create your pookalam 🌺');
+      generatePookalam();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function generatePookalam() {
+  if (!uploadedImage) {
+    updateStatus('Please upload an image first! 📸');
+    return;
+  }
+  
+  if (isGenerating) return;
+  
+  updateStatus('Creating your magical pookalam... ✨');
+  showLoading(true);
+  
+  // Use setTimeout to allow UI update
+  setTimeout(() => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    const rings = parseInt(document.getElementById('rings').value);
+    const segments = parseInt(document.getElementById('segments').value);
+    const maxRadius = Math.min(canvas.width, canvas.height) / 2 - 10;
+    const radiusStep = maxRadius / rings;
+    const angleStep = 2 * Math.PI / segments;
+    
+    // Create a square canvas for the image
+    const size = Math.max(uploadedImage.width, uploadedImage.height);
+    const tempCanvas = document.createElement('canvas');
+    tempCanvas.width = size;
+    tempCanvas.height = size;
+    const tctx = tempCanvas.getContext('2d');
+    
+    // Center the image in the square canvas
+    let scale, offsetX = 0, offsetY = 0;
+    if (uploadedImage.width > uploadedImage.height) {
+      scale = size / uploadedImage.width;
+      offsetY = (size - uploadedImage.height * scale) / 2;
+    } else {
+      scale = size / uploadedImage.height;
+      offsetX = (size - uploadedImage.width * scale) / 2;
+    }
+    
+    tctx.drawImage(uploadedImage, offsetX, offsetY, uploadedImage.width * scale, uploadedImage.height * scale);
+    
+    // Generate pookalam with animation
+    let currentRing = 0;
+    
+    function drawRing() {
+      if (currentRing >= rings) {
+        showLoading(false);
+        updateStatus(`Your stunning pookalam is complete! 🎨 (${rings} rings, ${segments} segments)`);
+        return;
+      }
+      
+      const innerR = currentRing * radiusStep;
+      const outerR = (currentRing + 1) * radiusStep;
+      
+      for (let seg = 0; seg < segments; seg++) {
+        const startA = seg * angleStep;
+        const endA = (seg + 1) * angleStep;
+        const sampleR = (innerR + outerR) / 2;
+        const sampleA = (startA + endA) / 2;
+        const sx = Math.cos(sampleA) * sampleR;
+        const sy = Math.sin(sampleA) * sampleR;
+        
+        // Map to image coordinates
+        const imgX = Math.floor(size / 2 + (sx / maxRadius) * (size / 2));
+        const imgY = Math.floor(size / 2 + (sy / maxRadius) * (size / 2));
+        
+        let r = 128, g = 128, b = 128;
+        if (imgX >= 0 && imgX < size && imgY >= 0 && imgY < size) {
+          const data = tctx.getImageData(imgX, imgY, 1, 1).data;
+          r = data[0];
+          g = data[1];
+          b = data[2];
+        }
+        
+        const flower = findClosestFlower(r, g, b);
+        
+        // Draw the segment
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, outerR, startA - Math.PI / 2, endA - Math.PI / 2);
+        ctx.arc(centerX, centerY, innerR, endA - Math.PI / 2, startA - Math.PI / 2, true);
+        ctx.closePath();
+        
+        // Create gradient for more artistic effect
+        const gradient = ctx.createRadialGradient(centerX, centerY, innerR, centerX, centerY, outerR);
+        gradient.addColorStop(0, flower.hex);
+        gradient.addColorStop(1, flower.hex + '99'); // Add transparency
+        
+        ctx.fillStyle = gradient;
+        ctx.fill();
+        
+        // Add subtle border
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+      
+      currentRing++;
+      updateStatus(`Creating ring ${currentRing} of ${rings}... 🌸`);
+      
+      // Animate the generation
+      requestAnimationFrame(drawRing);
+    }
+    
+    drawRing();
+  }, 100);
+}
+
+function downloadCanvas() {
+  if (!uploadedImage) {
+    updateStatus('Create a pookalam first! ✨');
+    return;
+  }
+  
+  const link = document.createElement('a');
+  link.download = 'my-artistic-pookalam.png';
+  link.href = canvas.toDataURL();
+  link.click();
+  
+  updateStatus('Downloaded your beautiful creation! 🎨');
+}
+
+// Event listeners
+document.getElementById('fileInput').addEventListener('change', (e) => {
+  if (e.target.files.length > 0) {
+    handleImageUpload(e.target.files[0]);
+  }
+});
+
+document.getElementById('rings').addEventListener('input', (e) => {
+  document.getElementById('ringsValue').textContent = e.target.value;
+  // Trigger bounce animation
+  const valueDisplay = document.getElementById('ringsValue');
+  valueDisplay.style.animation = 'none';
+  setTimeout(() => { valueDisplay.style.animation = 'bounce 0.3s ease'; }, 10);
+  
+  if (uploadedImage) {
+    generatePookalam();
+  }
+});
+
+document.getElementById('segments').addEventListener('input', (e) => {
+  document.getElementById('segmentsValue').textContent = e.target.value;
+  // Trigger bounce animation
+  const valueDisplay = document.getElementById('segmentsValue');
+  valueDisplay.style.animation = 'none';
+  setTimeout(() => { valueDisplay.style.animation = 'bounce 0.3s ease'; }, 10);
+  
+  if (uploadedImage) {
+    generatePookalam();
+  }
+});
+
+// Create flower legend
+function createFlowerLegend() {
+  const flowerList = document.getElementById('flowerList');
+  flowerColors.forEach(flower => {
+    const div = document.createElement('div');
+    div.className = 'flower-item';
+    div.innerHTML = `
+      <div class="flower-swatch" style="background: ${flower.hex}"></div>
+      <div class="flower-name">${flower.emoji} ${flower.name}</div>
+    `;
+    flowerList.appendChild(div);
+  });
+}
+
+// Initialize
+createFlowerLegend();
+updateStatus('Welcome! Upload an image to create your magical pookalam 🌺✨');
+
+// Add drag and drop functionality
+const uploadZone = document.querySelector('.upload-zone');
+
+uploadZone.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  uploadZone.style.borderColor = '#feca57';
+  uploadZone.style.background = 'rgba(254, 202, 87, 0.2)';
+});
+
+uploadZone.addEventListener('dragleave', (e) => {
+  e.preventDefault();
+  uploadZone.style.borderColor = '#ff6b6b';
+  uploadZone.style.background = 'rgba(255, 107, 107, 0.05)';
+});
+
+uploadZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  uploadZone.style.borderColor = '#ff6b6b';
+  uploadZone.style.background = 'rgba(255, 107, 107, 0.05)';
+  
+  const files = e.dataTransfer.files;
+  if (files.length > 0 && files[0].type.startsWith('image/')) {
+    handleImageUpload(files[0]);
+  }
+});
+</script>
+</body>
+</html>
