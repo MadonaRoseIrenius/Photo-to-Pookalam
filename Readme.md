@@ -40,14 +40,13 @@ Transform your photos into mesmerizing “pookalams”—traditional Indian flor
 - **Accessible:** No setup—just a browser.
 - **Educational:** Explore computer vision and creative coding.
 
-## Possible Enhancements
+## Features 
 
 - **Image Upload:** Add drag-and-drop or file input for easier use.
 - **Download Feature:** Enable saving of generated pookalams as `.png` or `.jpg`.
 - **Responsive Design:** Adapt patterns for all screen sizes.
 - **Parameter Controls:** Add sliders for petal size, colors, and pattern styles.
-- **Code Modularity:** Refactor scripts and styles into separate files.
-- **Documentation:** Expand comments and README sections for clarity.
+
 
 ---
 
