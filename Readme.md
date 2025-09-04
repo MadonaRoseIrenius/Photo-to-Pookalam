@@ -10,7 +10,7 @@ Transform your photos into mesmerizing “pookalams”—traditional Indian flor
 
 ## Project Structure
 
-- `artpookie.html` — Main HTML file with embedded scripts for image transformation.
+- `index.html` — Main HTML file with embedded scripts for image transformation.
 - `bg.png` — Background image for visual ambience.
 
 ## Installation & Usage
